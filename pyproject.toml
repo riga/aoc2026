@@ -1,0 +1,108 @@
+[build-system]
+requires = ["hatchling~=1.32"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aoc2026"
+description = "Advent of Code 2026 solutions"
+readme = "README.md"
+version = "0.1.0"
+requires-python = ">=3.15"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+authors = [
+  {name = "Marcel Rieger", email = "github.riga@icloud.com"},
+]
+dependencies = [
+  "advent-of-code-data~=2.2.0",
+  "more_itertools~=11.2.1",
+  "requests~=2.34.2",
+  "tabulate~=0.10.0",
+  "mypy~=2.4.1",
+  "ipython~=9.19.1",
+  "scipy~=1.18.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/riga/aoc2026"
+Repository = "https://github.com/riga/aoc2026.git"
+Issues = "https://github.com/riga/aoc2026/issues"
+
+[tool.ruff]
+line-length = 120
+src = ["src"]
+exclude = []
+
+[tool.ruff.lint]
+preview = true
+ignore = [
+  "PLR",
+  "return-in-generator",
+  "zip-without-explicit-strict",
+  "module-import-not-at-top-of-file",
+  "logging-f-string",
+  "missing-required-import",
+  "single-line-implicit-string-concatenation",
+  "redefined-loop-name",
+  "lambda-assignment",
+  "raw-string-in-exception",
+  "f-string-in-exception",
+  "needless-bool",
+  "unused-noqa",
+  "noqa-comments",
+  "import-outside-top-level",
+  "global-statement",
+  "bad-dunder-method-name",
+  "too-many-statements-in-try-clause",
+  "mutable-class-default",
+  "quadratic-list-summation",
+  "used-dummy-variable",
+  "non-empty-init-module",
+  "unnecessary-assign",
+  "unnecessary-collection-call",
+  "non-pep695-type-alias",
+]
+select = [
+  "E",
+  "F",
+  "W",  # flake8
+  "B",  # flake8-bugbear
+  "I",  # isort
+  "C4",  # flake8-comprehensions
+  "EM",  # flake8-errmsg
+  "ICN",  # flake8-import-conventions
+  "ISC",  # flake8-implicit-str-concat
+  "G",  # flake8-logging-format
+  "PGH",  # pygrep-hooks
+  "PIE",  # flake8-pie
+  "PL",  # pylint
+  "PT",  # flake8-pytest-style
+  "RET",  # flake8-return
+  "RUF",  # ruff-specific
+  "SIM",  # flake8-simplify
+  "UP",  # pyupgrade
+  "YTT",  # flake8-2020
+  "EXE",  # flake8-executable
+  "missing-trailing-comma",
+  "too-many-blank-lines",
+]
+unfixable = [
+  "unused-variable",
+]
+flake8-unused-arguments.ignore-variadic-names = true
+isort.required-imports = ["from __future__ import annotations"]
+
+[tool.mypy]
+strict = false
+files = ["src/aoc2026"]
+exclude = []
+disable_error_code = ["no-redef", "no-untyped-def", "valid-type", "method-assign"]
+warn_unreachable = true
+warn_redundant_casts = true
+warn_unused_ignores = false
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+ignore_missing_imports = true
+check_untyped_defs = true
+show_error_codes = true
+pretty = true
