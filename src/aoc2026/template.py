@@ -20,6 +20,6 @@ if __name__ == "__main__":
     )(
         solution,
         part="a",
-        example=True,
+        example=(True, False),
         submit=False,
     )

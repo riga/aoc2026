@@ -3,7 +3,7 @@ from __future__ import annotations
 import copy
 import os
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from typing import Any, Literal, Self, TypeAlias
 
 lazy import aocd
@@ -82,12 +82,27 @@ class Solver:
         *,
         part: Part,
         submit: bool = True,
-        example: int | bool = False,
+        example: int | bool | Sequence[int | bool] = False,
         strip: bool = True,
         strip_empty: bool = True,
         data: list[str] | None = None,
     ) -> None:
         assert part in ("a", "b", "x")
+
+        if isinstance(example, Sequence):
+            for i, _example in enumerate(example):
+                self.solve(
+                    func,
+                    part=part,
+                    submit=submit,
+                    example=_example,
+                    strip=strip,
+                    strip_empty=strip_empty,
+                    data=data,
+                )
+                if i < len(example) - 1:
+                    print("")
+            return
 
         # get example index if set
         example_orig = example
