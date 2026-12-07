@@ -101,6 +101,7 @@ disable_error_code = ["no-redef", "no-untyped-def", "valid-type", "method-assign
 warn_unreachable = true
 warn_redundant_casts = true
 warn_unused_ignores = false
+allow_redefinition = true
 disallow_untyped_defs = true
 disallow_incomplete_defs = true
 ignore_missing_imports = true
