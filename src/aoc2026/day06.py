@@ -6,10 +6,10 @@ from __future__ import annotations
 
 import collections
 
-lazy from aoc2026 import Part, Solver
+lazy from aoc2026 import Part, Result, Solver
 
 
-def solution(data: list[str], part: Part) -> int | str | None:
+def solution(data: list[str], part: Part) -> Result | None:
     # parse node ids into connection info
     connections: dict[int, set[int]] = collections.defaultdict(set)
     for line in data:

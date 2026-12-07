@@ -22,6 +22,8 @@ if not os.getenv("AOC_SESSION", ""):
 
 Part = Literal["a", "b", "x"]
 
+type Result = int | str | complex | tuple[int | str | complex, ...]
+
 
 class Solver:
     """
@@ -42,8 +44,8 @@ class Solver:
         *,
         year: int,
         day: int,
-        truth_a: int | str | None = None,
-        truth_b: int | str | None = None,
+        truth_a: Result | None = None,
+        truth_b: Result | None = None,
     ) -> None:
         super().__init__()
 
@@ -75,9 +77,7 @@ class Solver:
 
     def solve(
         self,
-        func:
-            Callable[[list[str], Part], int | str | None] |
-            tuple[Callable[[list[str]], int | str | None], Callable[[list[str]], int | str | None]],
+        func: Callable[[list[str], Part], Result | None],
         /,
         *,
         part: Part,
@@ -150,35 +150,34 @@ class Solver:
         width = max(len(header) + 2, 40)
         print(f"{'━' * width}\n{header}\n{'─' * width}")
 
-        # get the correct solution function to call in case there are two
-        _func: Callable
-        if isinstance(func, tuple):
-            if len(func) != 2:
-                raise ValueError("when providing a tuple of solution functions, it must have exactly two elements")
-            _func = func[0] if part == "a" else func[1]
-            pass_part = False
-        else:
-            _func = func
-            pass_part = True
-
         # run the solution function
-        args = (copy.deepcopy(data),) + ((part,) if pass_part else ())
         t1 = time.perf_counter()
         try:
-            result = _func(*args)  # type: ignore[arg-type]
+            result = func(copy.deepcopy(data), part)  # type: ignore[arg-type]
         except BaseException:
             print(f"🚫 exception after {human_time_diff(time.perf_counter() - t1)}")
             raise
         runtime = time.perf_counter() - t1
 
-        # handle the result
+        # format result and truth
         if result is None:
             print("❗️ no solution provided")
             return
-        fmt_num = lambda x: f"{x:_}" if isinstance(x, (int, float)) else str(x)
-        print(f"✨ solution : {fmt_num(result)}")
-        if not example and (truth := getattr(self, f"truth_{part}")) is not None:
-            print(f"{'✅' if result == truth else '❌'} truth    : {fmt_num(truth)}")
+
+        def fmt(val: int | complex | str | tuple[int | complex | str, ...], raw: bool = False) -> str:
+            if isinstance(val, tuple):
+                return ",".join(fmt(x) for x in val)
+            int_to_str = str if raw else (lambda x: f"{int(x):_}")
+            if isinstance(val, complex):
+                return f"{int_to_str(val.real)},{int_to_str(val.imag)}"
+            return int_to_str(val) if isinstance(val, int) else str(val)
+
+        result_fmt = fmt(result)
+        truth = getattr(self, f"truth_{part}")
+        truth_fmt = None if truth is None else fmt(truth)
+        print(f"✨ solution : {result_fmt}")
+        if not example and truth is not None:
+            print(f"{'✅' if result_fmt == truth_fmt else '❌'} truth    : {truth_fmt}")
         print(f"⏰ runtime  : {human_time_diff(runtime)}")
 
         # check if submission is an option
@@ -211,7 +210,7 @@ class Solver:
             return
 
         # actual submission
-        val = aocd.utils.coerce(result, warn=True)
+        val = aocd.utils.coerce(fmt(result, raw=True), warn=True)
         if getattr(self.puzzle, f"answer_{part}", None) != val:
             self.puzzle._submit(value=val, part=part, reopen=False)
 

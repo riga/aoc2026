@@ -8,10 +8,10 @@ import collections
 import functools
 import operator
 
-lazy from aoc2026 import Part, Solver
+lazy from aoc2026 import Part, Result, Solver
 
 
-def solution(data: list[str], part: Part) -> int | str | None:
+def solution(data: list[str], part: Part) -> Result | None:
     # count occurrences
     counts = collections.Counter(map(int, data))
 

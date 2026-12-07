@@ -4,10 +4,10 @@ https://adventofcode.com/2026/day/4
 
 from __future__ import annotations
 
-lazy from aoc2026 import Part, Solver
+lazy from aoc2026 import Part, Result, Solver
 
 
-def solution(data: list[str], part: Part) -> int | str | None:
+def solution(data: list[str], part: Part) -> Result | None:
     # merge barcodes into a single one for part b
     if part == "b":
         data = ["".join(data)]

@@ -6,10 +6,10 @@ from __future__ import annotations
 
 import itertools
 
-lazy from aoc2026 import Part, Solver
+lazy from aoc2026 import Part, Result, Solver
 
 
-def solution(data: list[str], part: Part) -> int | str | None:
+def solution(data: list[str], part: Part) -> Result | None:
     # repeating waypoint sequence and starting point
     start = "r"
     waypoints = "roygbv"

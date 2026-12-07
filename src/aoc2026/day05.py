@@ -7,10 +7,10 @@ from __future__ import annotations
 import collections
 from collections.abc import Callable
 
-lazy from aoc2026 import Part, Solver
+lazy from aoc2026 import Part, Result, Solver
 
 
-def solution(data: list[str], part: Part) -> int | str | None:
+def solution(data: list[str], part: Part) -> Result | None:
     # parse buttons and create single-input functions
     funcs: list[Callable[..., int]] = []
     for button in (button[1:-1] for button in data[0].split()):

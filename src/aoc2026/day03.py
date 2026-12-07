@@ -4,10 +4,10 @@ https://adventofcode.com/2026/day/3
 
 from __future__ import annotations
 
-lazy from aoc2026 import Part, Solver
+lazy from aoc2026 import Part, Result, Solver
 
 
-def solution(data: list[str], part: Part) -> int | str | None:
+def solution(data: list[str], part: Part) -> Result | None:
     # grid dimensions
     height = len(data)
     width = len(data[0])
