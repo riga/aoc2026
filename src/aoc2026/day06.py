@@ -47,7 +47,7 @@ def solution(data: list[str], part: Part) -> Result | None:
 
 
 if __name__ == "__main__":
-    solver = Solver(
+    Solver(
         year=2026,
         day=6,
         truth_a=1_327,
