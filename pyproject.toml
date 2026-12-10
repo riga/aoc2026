@@ -62,6 +62,8 @@ ignore = [
   "unnecessary-assign",
   "unnecessary-collection-call",
   "non-pep695-type-alias",
+  "assert-false",
+  "pytest-assert-always-false",
 ]
 select = [
   "E",
